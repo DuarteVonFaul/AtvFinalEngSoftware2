@@ -10,7 +10,7 @@ class AcessorioDB(Base):
 
     consoles_compativeis = relationship(
         "ConsoleDB",
-        secondary=console_acessorios_association, # <--- CORRIGIDO
+        secondary=console_acessorios_association, 
         back_populates="acessorios_compativeis"
     )
 
