@@ -15,5 +15,5 @@ class FinalizarUtilizacaoUseCase(IFinalizarUtilizacaoUseCase):
         utilizacao_ativa.finalizar(datetime.datetime.now())
 
         utilizacao_finalizada = self.utilizacao_repository.atualizar(utilizacao_ativa)
-
+        utilizacao_finalizada.valor_final = utilizacao_ativa.valor_final
         return utilizacao_finalizada

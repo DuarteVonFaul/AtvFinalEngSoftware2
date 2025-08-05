@@ -30,7 +30,7 @@ class IniciarUtilizacaoUseCase(IIniciarUtilizacaoUseCase):
         if not console:
             raise Exception(f"Console com ID {console_id} não encontrado.")
             
-        acessorios = self.acessorio_repo.buscar_por_ids(acessorio_ids)
+        acessorios = self.acessorio_repo.buscar_por_ids(acessorio_ids,console_id)
         if len(acessorios) != len(acessorio_ids):
             raise Exception("Um ou mais acessórios não foram encontrados.")
 

@@ -20,7 +20,7 @@ def map_to_console_entity(db_obj: consoleDB.ConsoleDB) -> console.Console:
     
 def map_to_acessorio_entity(db_obj: acessorioDB.AcessorioDB) -> acessorio.Acessorio:
     # Supondo que Acessorio de domínio também tenha preco_diario
-    return acessorio.Acessorio(id=db_obj.id, nome=db_obj.nome, preco_diario=getattr(db_obj, 'preco_diario', 0))
+    return acessorio.Acessorio(id=db_obj.id, nome=db_obj.nome)
 
 def map_to_jogo_plataforma_entity(db_obj: jogoPlataformaDB.JogoPlataformaDB) -> jogoPlataforma.JogoPlataforma:
     return jogoPlataforma.JogoPlataforma(

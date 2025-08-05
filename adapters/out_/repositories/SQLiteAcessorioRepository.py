@@ -16,6 +16,7 @@ class SQLiteAcessorioRepository(IAcessorioRepository):
         acessorio_db = self.db.query(AcessorioDB).filter(AcessorioDB.id == id).first()
         return map_to_acessorio_entity(acessorio_db) if acessorio_db else None
 
-    def buscar_por_ids(self, ids: List[int]) -> List[acessorio.Acessorio]:
-        acessorios_db = self.db.query(AcessorioDB).filter(AcessorioDB.id.in_(ids)).all()
+    def buscar_por_ids(self, ids: List[int], console_id:int) -> List[acessorio.Acessorio]:
+        acessorios_db = self.db.query(AcessorioDB).filter(AcessorioDB.id.in_(ids), 
+                                                          AcessorioDB.consoles_compativeis.any(ConsoleDB.id == console_id)).all()
         return [map_to_acessorio_entity(db_obj) for db_obj in acessorios_db]
